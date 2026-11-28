@@ -1,0 +1,114 @@
+/* src/components/Buscador.module.css
+   Orden: base 320 > 1024 > 1280 */
+
+/* base 320 */
+.grilla {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--e-5);
+}
+
+.lateral,
+.contenido {
+  min-width: 0;
+}
+
+.contenido {
+  display: grid;
+  gap: var(--e-4);
+  align-content: start;
+}
+
+.error {
+  padding: var(--e-4);
+  border-radius: var(--r-medio);
+  background: var(--c-error-suave);
+  color: var(--c-error);
+  border: 1px solid color-mix(in srgb, var(--c-error) 30%, transparent);
+}
+
+.vacio {
+  padding: var(--e-6) var(--e-5);
+  border: 1.5px dashed var(--c-borde);
+  border-radius: var(--r-grande);
+  color: var(--c-texto-suave);
+  display: grid;
+  gap: var(--e-3);
+}
+
+.vacio h2 {
+  color: var(--c-texto);
+  font-size: var(--t-medio);
+}
+
+.vacio ol {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: var(--e-1);
+  font-size: var(--t-chico);
+}
+
+/* boton flotante para volver al formulario (solo celular y tablet) */
+.irABuscar {
+  position: fixed;
+  right: var(--e-4);
+  bottom: calc(var(--e-4) + env(safe-area-inset-bottom));
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--e-2);
+  min-height: 52px;
+  padding: 0 var(--e-5);
+  border: 0;
+  border-radius: var(--r-pildora);
+  background: var(--c-accion);
+  color: var(--c-sobre-accion);
+  font-weight: 700;
+  box-shadow: var(--sombra-2), 0 6px 20px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  animation: subir 260ms var(--curva);
+}
+
+.irABuscar:active {
+  transform: scale(0.96);
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* 1024 */
+@media (min-width: 1024px) {
+  .grilla {
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: var(--e-6);
+    align-items: start;
+  }
+  /* El panel entra siempre en pantalla: scrollea por dentro y el boton queda fijo abajo. */
+  .lateral {
+    position: sticky;
+    top: var(--e-5);
+    max-height: calc(100dvh - var(--e-5) * 2);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: var(--r-grande);
+    scrollbar-width: thin;
+  }
+  .irABuscar {
+    display: none;
+  }
+  .vacio {
+    padding: var(--e-7) var(--e-6);
+  }
+}
+
+/* 1280 */
+@media (min-width: 1280px) {
+  .grilla {
+    grid-template-columns: 370px minmax(0, 1fr);
+  }
+}

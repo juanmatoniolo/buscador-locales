@@ -1,0 +1,331 @@
+/* src/components/Formulario.module.css
+   Orden: base 320 > 1024 > hover > prefers-reduced-motion */
+
+/* base 320 */
+.tarjeta {
+  display: grid;
+  gap: var(--e-5);
+  padding: var(--e-5);
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--r-grande);
+  box-shadow: var(--sombra-1);
+}
+
+.campo {
+  display: grid;
+  gap: var(--e-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.campo > label,
+.campo > legend {
+  padding: 0;
+  font-weight: 700;
+  font-size: var(--t-chico);
+  letter-spacing: 0.01em;
+}
+
+.campo > legend {
+  margin-bottom: var(--e-2);
+}
+
+.opcional {
+  font-weight: 500;
+  color: var(--c-texto-suave);
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--c-borde);
+  border-radius: var(--r-medio);
+  background: var(--c-fondo);
+  transition: border-color var(--dur) var(--curva), box-shadow var(--dur) var(--curva);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--c-accion);
+  box-shadow: 0 0 0 3px var(--c-accion-suave);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--c-error);
+}
+
+/* rubros */
+.legendAtajos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.atajos {
+  display: flex;
+  gap: var(--e-1);
+}
+
+.atajos button {
+  min-height: 28px;
+  padding: 0 var(--e-2);
+  border: 0;
+  background: none;
+  color: var(--c-accion);
+  font-size: var(--t-chico);
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: var(--r-chico);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.chip {
+  min-height: 36px;
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--c-borde);
+  border-radius: var(--r-pildora);
+  background: var(--c-superficie);
+  color: var(--c-texto-suave);
+  font-size: var(--t-chico);
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: background var(--dur) var(--curva), color var(--dur) var(--curva), border-color var(--dur) var(--curva), transform var(--dur) var(--curva);
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--c-accion-suave);
+  border-color: var(--c-accion);
+  color: var(--c-accion);
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.agregar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--e-2);
+}
+
+/* paginas */
+.segmentos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  gap: 4px;
+  background: var(--c-superficie-2);
+  border-radius: var(--r-medio);
+}
+
+.segmento {
+  position: relative;
+}
+
+.segmento input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segmento span {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  border-radius: var(--r-chico);
+  font-size: var(--t-chico);
+  font-weight: 600;
+  color: var(--c-texto-suave);
+  transition: background var(--dur) var(--curva), color var(--dur) var(--curva);
+}
+
+.segmento input:checked + span {
+  background: var(--c-superficie);
+  color: var(--c-texto);
+  box-shadow: var(--sombra-1);
+}
+
+.segmento input:focus-visible + span {
+  outline: 3px solid var(--c-accion);
+  outline-offset: 1px;
+}
+
+/* interruptores */
+.opciones {
+  display: grid;
+  gap: var(--e-2);
+}
+
+.interruptor {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: var(--tap);
+  cursor: pointer;
+}
+
+.interruptor input {
+  appearance: none;
+  flex: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border-radius: var(--r-pildora);
+  background: var(--c-borde);
+  cursor: pointer;
+  transition: background var(--dur) var(--curva);
+}
+
+.interruptor input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: var(--sombra-1);
+  transition: transform var(--dur) var(--curva);
+}
+
+.interruptor input:checked {
+  background: var(--c-accion);
+}
+
+.interruptor input:checked::after {
+  transform: translateX(18px);
+}
+
+/* costo + boton: en escritorio queda fijo abajo del panel lateral */
+.enviar {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.costo {
+  padding: var(--e-3) var(--e-4);
+  border-radius: var(--r-medio);
+  background: var(--c-superficie-2);
+  font-size: var(--t-chico);
+}
+
+.costo span {
+  color: var(--c-texto-suave);
+}
+
+.error {
+  color: var(--c-error);
+  font-size: var(--t-chico);
+  font-weight: 600;
+}
+
+.boton,
+.botonSecundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: var(--tap);
+  padding: 0 var(--e-4);
+  border-radius: var(--r-medio);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--dur) var(--curva), transform var(--dur) var(--curva), opacity var(--dur) var(--curva);
+}
+
+.boton {
+  min-height: 50px;
+  border: 0;
+  background: var(--c-accion);
+  color: var(--c-sobre-accion);
+  font-size: var(--t-medio);
+  box-shadow: var(--sombra-2);
+}
+
+.botonSecundario {
+  border: 1.5px solid var(--c-borde);
+  background: var(--c-superficie);
+  color: var(--c-texto);
+}
+
+.boton:active,
+.botonSecundario:active {
+  transform: scale(0.98);
+}
+
+.boton:disabled,
+.botonSecundario:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.girando {
+  width: 16px;
+  height: 16px;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: girar 700ms linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* 1024 */
+@media (min-width: 1024px) {
+  .tarjeta {
+    padding: var(--e-5) var(--e-5) 0;
+  }
+  .enviar {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin-inline: calc(var(--e-5) * -1);
+    padding: var(--e-3) var(--e-5) var(--e-5);
+    background: var(--c-superficie);
+    border-top: 1px solid var(--c-borde);
+    border-radius: 0 0 var(--r-grande) var(--r-grande);
+  }
+}
+
+/* tactil: areas de 44 px */
+@media (pointer: coarse) {
+  .chip,
+  .atajos button {
+    min-height: var(--tap);
+  }
+}
+
+/* hover */
+@media (hover: hover) {
+  .chip:hover {
+    border-color: var(--c-accion);
+  }
+  .boton:not(:disabled):hover {
+    background: var(--c-accion-hover);
+  }
+  .botonSecundario:not(:disabled):hover {
+    border-color: var(--c-accion);
+  }
+  .atajos button:hover {
+    background: var(--c-accion-suave);
+  }
+}

@@ -1,0 +1,85 @@
+/* src/styles/tokens.css
+   Tokens de diseno: colores, espacios, radios, sombras, tipografia y movimiento. */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colores (claro) */
+  --c-fondo: #f8f5f0;
+  --c-superficie: #ffffff;
+  --c-superficie-2: #f2ede6;
+  --c-borde: #e6ded3;
+  --c-texto: #1f1a17;
+  --c-texto-suave: #5f5650;
+  --c-accion: #b4441c;          /* botones, links, foco: 5.6:1 sobre blanco */
+  --c-accion-hover: #963614;
+  --c-accion-suave: #fbe9e1;
+  --c-sobre-accion: #ffffff;
+  --c-detalle: #c98a1b;         /* estrellas, badges: solo decorativo */
+  --c-ok: #1f7a4d;
+  --c-ok-suave: #e3f3ea;
+  --c-sobre-ok: #ffffff;
+  --c-whatsapp: #128c4a;
+  --c-error: #b42318;
+  --c-error-suave: #fdecea;
+
+  /* Espacios */
+  --e-1: 0.25rem;
+  --e-2: 0.5rem;
+  --e-3: 0.75rem;
+  --e-4: 1rem;
+  --e-5: 1.5rem;
+  --e-6: 2rem;
+  --e-7: 3rem;
+
+  /* Radios y sombras */
+  --r-chico: 8px;
+  --r-medio: 12px;
+  --r-grande: 18px;
+  --r-pildora: 999px;
+  --sombra-1: 0 1px 2px rgb(31 26 23 / 0.06), 0 1px 1px rgb(31 26 23 / 0.04);
+  --sombra-2: 0 8px 24px rgb(31 26 23 / 0.08), 0 2px 6px rgb(31 26 23 / 0.05);
+
+  /* Tipografia fluida */
+  --t-chico: 0.8125rem;
+  --t-base: 0.9375rem;
+  --t-medio: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --t-titulo: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+  --t-numero: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+
+  /* Interaccion */
+  --tap: 44px;
+  --dur: 220ms;
+  --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ancho-max: 1440px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-fondo: #14110f;
+    --c-superficie: #1d1916;
+    --c-superficie-2: #27221e;
+    --c-borde: #3a332d;
+    --c-texto: #f3eee9;
+    --c-texto-suave: #b8aea5;
+    --c-accion: #f07a4a;
+    --c-accion-hover: #f59670;
+    --c-accion-suave: #3a2219;
+    --c-sobre-accion: #1a0d07;
+    --c-detalle: #e3a93c;
+    --c-ok: #5fd39a;
+    --c-ok-suave: #173326;
+    --c-sobre-ok: #06210f;
+    --c-whatsapp: #4ade80;
+    --c-error: #ff8a80;
+    --c-error-suave: #3b1714;
+    --sombra-1: 0 1px 2px rgb(0 0 0 / 0.4);
+    --sombra-2: 0 8px 24px rgb(0 0 0 / 0.45);
+  }
+}
+
+/*
+RESUMEN
+- Que hace: centraliza todos los valores visuales del sitio, con variante oscura automatica.
+- Recibe: nada. Lo importa globals.css.
+*/

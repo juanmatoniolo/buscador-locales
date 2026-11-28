@@ -1,0 +1,263 @@
+/* src/components/Resultados.module.css
+   Orden: base 320 > 480 > 768 > 1280 > pointer coarse > hover */
+
+/* base 320 */
+.contenedor {
+  display: grid;
+  gap: var(--e-4);
+  min-width: 0;
+  animation: aparecer 320ms var(--curva);
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.cabecera {
+  display: grid;
+  gap: var(--e-3);
+}
+
+.titulo {
+  font-size: var(--t-titulo);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.fecha {
+  margin-top: 2px;
+  color: var(--c-texto-suave);
+  font-size: var(--t-chico);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.botonExcel,
+.botonSuave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--e-2);
+  min-height: var(--tap);
+  padding: 0 var(--e-4);
+  border-radius: var(--r-medio);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--dur) var(--curva), transform var(--dur) var(--curva), border-color var(--dur) var(--curva);
+}
+
+.botonExcel {
+  flex: 1 1 100%;
+  border: 0;
+  background: var(--c-ok);
+  color: var(--c-sobre-ok);
+  box-shadow: var(--sombra-2);
+}
+
+.botonSuave {
+  flex: 1 1 auto;
+  border: 1.5px solid var(--c-borde);
+  background: var(--c-superficie);
+}
+
+.botonExcel:active,
+.botonSuave:active {
+  transform: scale(0.98);
+}
+
+.botonExcel:disabled,
+.botonSuave:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: var(--c-error);
+  font-weight: 600;
+  font-size: var(--t-chico);
+}
+
+.cifras {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-2);
+  margin: 0;
+}
+
+.cifras div {
+  padding: var(--e-3) var(--e-4);
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--r-medio);
+}
+
+.cifras dt {
+  color: var(--c-texto-suave);
+  font-size: var(--t-chico);
+  font-weight: 600;
+}
+
+.cifras dd {
+  margin: 0;
+  font-size: var(--t-numero);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* tarjeta "Sin web": la lista de oportunidades */
+.cifras .oportunidad {
+  position: relative;
+  border-color: var(--c-accion);
+  background: var(--c-accion-suave);
+}
+
+.oportunidad button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--c-accion);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.oportunidad button span {
+  font-weight: 500;
+}
+
+.oportunidad button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.oportunidad:has(button[aria-pressed="true"]) {
+  box-shadow: 0 0 0 2px var(--c-accion);
+}
+
+.oportunidad dd {
+  color: var(--c-accion);
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--e-2);
+}
+
+.filtros input,
+.filtros select {
+  width: 100%;
+  min-height: var(--tap);
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--c-borde);
+  border-radius: var(--r-medio);
+  background: var(--c-superficie);
+}
+
+.filtros input:focus,
+.filtros select:focus {
+  outline: none;
+  border-color: var(--c-accion);
+  box-shadow: 0 0 0 3px var(--c-accion-suave);
+}
+
+.buscar,
+.chips {
+  grid-column: 1 / -1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--e-2);
+}
+
+.chips button {
+  min-height: 36px;
+  padding: 0 var(--e-3);
+  border: 1.5px solid var(--c-borde);
+  border-radius: var(--r-pildora);
+  background: var(--c-superficie);
+  color: var(--c-texto-suave);
+  font-size: var(--t-chico);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--dur) var(--curva), color var(--dur) var(--curva), border-color var(--dur) var(--curva);
+}
+
+.chips button[aria-pressed="true"] {
+  background: var(--c-accion-suave);
+  border-color: var(--c-accion);
+  color: var(--c-accion);
+}
+
+.conteo {
+  color: var(--c-texto-suave);
+  font-size: var(--t-chico);
+  font-weight: 600;
+}
+
+/* 480 */
+@media (min-width: 480px) {
+  .botonExcel {
+    flex: 0 1 auto;
+  }
+  .botonSuave {
+    flex: 0 0 auto;
+  }
+}
+
+/* 768 */
+@media (min-width: 768px) {
+  .cabecera {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+  .cifras {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* 1280 */
+@media (min-width: 1280px) {
+  .filtros {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .buscar {
+    grid-column: auto;
+  }
+}
+
+/* tactil */
+@media (pointer: coarse) {
+  .chips button {
+    min-height: var(--tap);
+  }
+}
+
+/* hover */
+@media (hover: hover) {
+  .botonExcel:not(:disabled):hover {
+    background: color-mix(in srgb, var(--c-ok) 85%, #000);
+  }
+  .botonSuave:not(:disabled):hover,
+  .chips button:hover {
+    border-color: var(--c-accion);
+  }
+}

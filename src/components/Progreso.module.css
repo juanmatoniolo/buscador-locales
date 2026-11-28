@@ -1,0 +1,80 @@
+/* src/components/Progreso.module.css
+   Orden: base 320 > hover */
+
+/* base 320 */
+.tarjeta {
+  display: grid;
+  gap: var(--e-4);
+  padding: var(--e-5);
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--r-grande);
+  box-shadow: var(--sombra-2);
+}
+
+.cabecera {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e-4);
+}
+
+.etapa {
+  font-weight: 600;
+}
+
+.etapa strong {
+  color: var(--c-accion);
+  text-transform: capitalize;
+}
+
+.detalle {
+  margin-top: 2px;
+  color: var(--c-texto-suave);
+  font-size: var(--t-chico);
+  font-variant-numeric: tabular-nums;
+}
+
+.cancelar {
+  flex: none;
+  min-height: var(--tap);
+  padding: 0 var(--e-4);
+  border: 1.5px solid var(--c-borde);
+  border-radius: var(--r-medio);
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.barra {
+  height: 8px;
+  border-radius: var(--r-pildora);
+  background: var(--c-superficie-2);
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-accion), var(--c-detalle));
+  border-radius: inherit;
+  transform-origin: left;
+  transition: transform 400ms var(--curva);
+}
+
+.avisos {
+  margin: 0;
+  padding: var(--e-3) var(--e-4) var(--e-3) var(--e-6);
+  border-radius: var(--r-medio);
+  background: var(--c-error-suave);
+  color: var(--c-error);
+  font-size: var(--t-chico);
+}
+
+/* hover */
+@media (hover: hover) {
+  .cancelar:hover {
+    border-color: var(--c-error);
+    color: var(--c-error);
+  }
+}

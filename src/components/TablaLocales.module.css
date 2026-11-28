@@ -1,0 +1,265 @@
+/* src/components/TablaLocales.module.css
+   Orden: base 320 (tarjetas) > 1024 (tabla) > hover > print */
+
+/* base 320: cada fila es una tarjeta */
+.tabla,
+.tabla tbody {
+  display: grid;
+  gap: var(--e-3);
+  width: 100%;
+}
+
+.tabla thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.tabla tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--e-3) var(--e-4);
+  padding: var(--e-4);
+  background: var(--c-superficie);
+  border: 1px solid var(--c-borde);
+  border-radius: var(--r-grande);
+  box-shadow: var(--sombra-1);
+}
+
+.tabla td {
+  min-width: 0;
+  padding: 0;
+}
+
+.local {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 2px;
+}
+
+.nombre {
+  font-weight: 700;
+  font-size: var(--t-medio);
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.rubro {
+  justify-self: start;
+  margin: 2px 0;
+  padding: 1px var(--e-2);
+  border-radius: var(--r-pildora);
+  background: var(--c-superficie-2);
+  color: var(--c-texto-suave);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.direccion {
+  color: var(--c-texto-suave);
+  font-size: var(--t-chico);
+  overflow-wrap: anywhere;
+}
+
+.telefono {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.badge,
+.badgeOk {
+  justify-self: start;
+  padding: 1px var(--e-2);
+  border-radius: var(--r-pildora);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--c-superficie-2);
+  color: var(--c-texto-suave);
+}
+
+.badgeOk {
+  background: var(--c-ok-suave);
+  color: var(--c-ok);
+}
+
+.rating {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 4px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.estrella {
+  color: var(--c-detalle);
+}
+
+.resenas {
+  color: var(--c-texto-suave);
+  font-size: var(--t-chico);
+}
+
+.enlaces {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--e-2);
+  padding-top: var(--e-3) !important;
+  border-top: 1px solid var(--c-borde);
+}
+
+.enlace {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: var(--r-medio);
+  background: var(--c-superficie-2);
+  color: var(--c-texto);
+  transition: background var(--dur) var(--curva), color var(--dur) var(--curva), transform var(--dur) var(--curva);
+}
+
+.enlace:active {
+  transform: scale(0.94);
+}
+
+.wa {
+  background: color-mix(in srgb, var(--c-whatsapp) 14%, transparent);
+  color: var(--c-whatsapp);
+}
+
+.vacio {
+  padding: var(--e-6);
+  text-align: center;
+  color: var(--c-texto-suave);
+  border: 1.5px dashed var(--c-borde);
+  border-radius: var(--r-grande);
+}
+
+.mas {
+  justify-self: center;
+  min-height: var(--tap);
+  padding: 0 var(--e-5);
+  border: 1.5px solid var(--c-borde);
+  border-radius: var(--r-pildora);
+  background: var(--c-superficie);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* 1024: tabla real */
+@media (min-width: 1024px) {
+  .tabla {
+    display: table;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--c-superficie);
+    border: 1px solid var(--c-borde);
+    border-radius: var(--r-grande);
+    box-shadow: var(--sombra-1);
+    overflow: hidden;
+  }
+  .tabla thead {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    display: table-header-group;
+  }
+  .tabla tbody {
+    display: table-row-group;
+  }
+  .tabla tr {
+    display: table-row;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: none;
+  }
+  .tabla th {
+    padding: var(--e-3) var(--e-4);
+    background: var(--c-superficie-2);
+    color: var(--c-texto-suave);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-align: left;
+  }
+  .tabla td {
+    display: table-cell;
+    padding: var(--e-3) var(--e-4);
+    border-top: 1px solid var(--c-borde);
+    vertical-align: middle;
+  }
+  .local {
+    width: 52%;
+  }
+  .rating {
+    text-align: left;
+  }
+  .enlaces {
+    padding-top: var(--e-3) !important;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .enlaces .enlace {
+    display: inline-grid;
+    margin-left: var(--e-1);
+    width: 38px;
+    height: 38px;
+  }
+  .local .nombre,
+  .local .rubro,
+  .local .direccion {
+    display: block;
+  }
+  .local .rubro {
+    display: inline-block;
+  }
+  .telefono > span {
+    display: block;
+  }
+  .telefono .badge,
+  .telefono .badgeOk {
+    display: inline-block;
+    margin-top: 4px;
+  }
+}
+
+/* hover */
+@media (hover: hover) {
+  .enlace:hover {
+    background: var(--c-accion);
+    color: var(--c-sobre-accion);
+  }
+  .wa:hover {
+    background: var(--c-whatsapp);
+    color: var(--c-sobre-ok);
+  }
+  .mas:hover {
+    border-color: var(--c-accion);
+  }
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+  .tabla tbody tr:hover td {
+    background: var(--c-fondo);
+  }
+}
+
+/* print */
+@media print {
+  .enlaces,
+  .mas {
+    display: none !important;
+  }
+}
